@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>24. Urodziny ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Full-bleed illustrated mountain & cycling twilight background -->
+  <div class="scene-bg" aria-hidden="true">
+    <div class="scene-bg-image"></div>
+    <div class="scene-bg-vignette"></div>
+    <div class="snow-layer" id="snow-layer"></div>
+    <div class="stars-layer" id="stars-layer"></div>
+  </div>
+
+  <!-- Visual confetti & golden sparkle canvas (100% silent) -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient animated doggos placed around the alpine-cycling world -->
+  <div class="ambient-doggos" aria-hidden="true">
+    <button type="button" class="dog-sprite dog-sprite--hiking" data-dog aria-label="Piesek górski">
+      <img src="assets/piesek-gory.png" alt="Piesek w górskim szaliku i plecaczku" />
+    </button>
+    <button type="button" class="dog-sprite dog-sprite--cycling" data-dog aria-label="Piesek rowerowy">
+      <img src="assets/piesek-rower.png" alt="Piesek w koszyku rowerowym" />
+    </button>
+  </div>
+
+  <!-- Main Single-Page Staged Experience -->
+  <main class="stage" id="main-stage">
+    <!-- STAGE 1: CENTRAL 3D OPENING BIRTHDAY CARD -->
+    <section class="card-section" id="card-section">
+      <div class="card-scene">
+        <!-- Interactive 3D Folding Birthday Card -->
+        <div class="bday-card" id="bday-card" role="button" tabindex="0" aria-expanded="false" aria-label="Otwórz kartkę urodzinową">
+          <!-- RIGHT / INSIDE BASE (Wishes appear gradually once opened) -->
+          <div class="card-inside-right">
+            <div class="inside-frame">
+              <div class="inside-ornament" aria-hidden="true">✦ 24 ✦</div>
+
+              <div class="wishes-flow" id="wishes-flow">
+                <h1 class="wish-line wish-line--title" data-wish-line>
+                  Sto lat z okazji 24. urodzin!
+                </h1>
+                <p class="wish-line wish-line--body" data-wish-line>
+                  Wszystkiego najlepszego Misiek 😘
+                </p>
+                <p class="wish-line wish-line--body" data-wish-line>
+                  Dużo szczęścia, cierpliwości, dużo 💲 i samych sukcesów.
+                </p>
+              </div>
+
+              <!-- Subtle illustrated mountain line divider inside card -->
+              <svg class="inside-peaks" viewBox="0 0 260 34" fill="none" aria-hidden="true">
+                <path d="M4 30 L52 10 L86 24 L132 4 L176 23 L210 11 L256 30" stroke="#c89446" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+                <circle cx="132" cy="4" r="2.5" fill="#d9a54c"/>
+              </svg>
+
+              <button type="button" class="unlock-gifts-btn" id="unlock-gifts-btn">
+                <span>Odkryj prezenty</span>
+                <span class="unlock-arrow" aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- FRONT COVER (swings open in 3D to become the left inside page) -->
+          <div class="card-leaf" id="card-leaf">
+            <!-- Outside Front Cover: mountain-and-bike scenic card + party doggo -->
+            <div class="card-face card-face--front">
+              <div class="cover-art">
+                <img class="cover-bg-img" src="assets/tlo-gory-rower.jpg" alt="" aria-hidden="true" />
+                <div class="cover-scrim"></div>
+              </div>
+
+              <div class="cover-border">
+                <div class="cover-seal">
+                  <span class="cover-seal-num">24</span>
+                </div>
+
+                <div class="cover-dog-wrap">
+                  <img class="cover-dog-img" src="assets/piesek-czapeczka.png" alt="Piesek w czapeczce urodzinowej" />
+                </div>
+
+                <div class="cover-prompt">
+                  <span class="cover-prompt-pill">Kliknij, aby otworzyć kartkę ✨</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inside Left Page (visible when opened on desktop) -->
+            <div class="card-face card-face--back">
+              <div class="left-inside-art">
+                <div class="left-vignette-frame">
+                  <img class="left-mountain-img" src="assets/tlo-gory-rower.jpg" alt="Góry i rower o zmierzchu" />
+                  <div class="left-dog-overlay" data-dog>
+                    <img src="assets/piesek-czapeczka.png" alt="Piesek w czapeczce urodzinowej" />
+                  </div>
+                </div>
+                <div class="left-stars" aria-hidden="true">✦ &nbsp; ✧ &nbsp; ✦</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: CLICKABLE PRESENTS WITH SLOW SUSPENSE REVEAL -->
+    <section class="gifts-section" id="gifts-section" aria-hidden="true">
+      <div class="gifts-stage">
+        <div class="gifts-dog-top">
+          <button type="button" class="dog-sprite dog-sprite--gift" data-dog aria-label="Piesek w pudełku prezentowym">
+            <img src="assets/piesek-prezent.png" alt="Piesek wyglądający z pudełka prezentowego" />
+          </button>
+        </div>
+
+        <div class="gifts-row">
+          <!-- GIFT 1: MYSTERY CLUE ("Pilnuje go Elf z prezentem w ręku") -->
+          <button type="button" class="gift-card gift-card--one" id="gift-btn-1" data-gift="1" aria-label="Rozpakuj pierwszy prezent">
+            <div class="gift-glow"></div>
+            <div class="gift-box-visual">
+              <div class="gbox gbox--emerald">
+                <div class="gbox-lid">
+                  <div class="gbox-bow"></div>
+                </div>
+                <div class="gbox-body">
+                  <div class="gbox-ribbon-v"></div>
+                  <div class="gbox-ribbon-h"></div>
+                </div>
+              </div>
+            </div>
+            <div class="gift-unwrapped gift-unwrapped--clue" aria-hidden="true">
+              <div class="unwrapped-clue-icon">🧝🎁</div>
+              <p class="unwrapped-clue-text">Pilnuje go Elf z prezentem w ręku</p>
+            </div>
+          </button>
+
+          <!-- GIFT 2: VOUCHER IMAGE (zero extra text around it!) -->
+          <button type="button" class="gift-card gift-card--two" id="gift-btn-2" data-gift="2" aria-label="Rozpakuj drugi prezent">
+            <div class="gift-glow gift-glow--gold"></div>
+            <div class="gift-box-visual">
+              <div class="gbox gbox--crimson">
+                <div class="gbox-lid">
+                  <div class="gbox-bow"></div>
+                </div>
+                <div class="gbox-body">
+                  <div class="gbox-ribbon-v"></div>
+                  <div class="gbox-ribbon-h"></div>
+                </div>
+              </div>
+            </div>
+            <div class="gift-unwrapped gift-unwrapped--voucher" aria-hidden="true">
+              <img class="unwrapped-voucher-thumb" src="assets/voucher.jpg" alt="Voucher prezentowy" />
+            </div>
+          </button>
+
+          <!-- GIFT 3: BLOWING A KISS EMOJI 😘 -->
+          <button type="button" class="gift-card gift-card--three" id="gift-btn-3" data-gift="3" aria-label="Rozpakuj trzeci prezent">
+            <div class="gift-glow gift-glow--rose"></div>
+            <div class="gift-box-visual">
+              <div class="gbox gbox--rose">
+                <div class="gbox-lid">
+                  <div class="gbox-bow"></div>
+                </div>
+                <div class="gbox-body">
+                  <div class="gbox-ribbon-v"></div>
+                  <div class="gbox-ribbon-h"></div>
+                </div>
+              </div>
+            </div>
+            <div class="gift-unwrapped gift-unwrapped--kiss" aria-hidden="true">
+              <span class="unwrapped-kiss-emoji">😘</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CINEMATIC SUSPENSE REVEAL THEATER (for BOTH presents, 100% visual, zero sound) -->
+  <div class="reveal-overlay" id="reveal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="reveal-backdrop" id="reveal-backdrop"></div>
+
+    <!-- Animated radial golden fanfare rays -->
+    <div class="fanfare-rays" id="fanfare-rays" aria-hidden="true"></div>
+    <div class="fanfare-sparkles" id="fanfare-sparkles" aria-hidden="true"></div>
+
+    <div class="reveal-theater" id="reveal-theater">
+      <!-- Suspense Phase: trembling glowing gift box before burst -->
+      <div class="suspense-box-wrap" id="suspense-box-wrap">
+        <div class="suspense-aura"></div>
+        <div class="gbox gbox--large" id="suspense-gbox">
+          <div class="gbox-lid">
+            <div class="gbox-bow"></div>
+          </div>
+          <div class="gbox-body">
+            <div class="gbox-ribbon-v"></div>
+            <div class="gbox-ribbon-h"></div>
+          </div>
+        </div>
+        <div class="suspense-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- Revealed Content Phase: Gift 1 (Clue only) -->
+      <div class="reveal-payload reveal-payload--clue" id="reveal-clue">
+        <div class="clue-ornament-top" aria-hidden="true">✦ ✧ ✦</div>
+        <div class="clue-icon" aria-hidden="true">🧝🎁</div>
+        <p class="clue-text">Pilnuje go Elf z prezentem w ręku</p>
+        <div class="clue-ornament-bottom" aria-hidden="true">✦ ✧ ✦</div>
+      </div>
+
+      <!-- Revealed Content Phase: Gift 2 (PURE voucher image ONLY — zero text around it!) -->
+      <div class="reveal-payload reveal-payload--voucher" id="reveal-voucher">
+        <div class="voucher-ornament-frame">
+          <img
+            id="voucher-img"
+            class="voucher-img"
+            src="assets/voucher.jpg"
+            alt="Voucher prezentowy"
+          />
+        </div>
+      </div>
+
+      <!-- Revealed Content Phase: Gift 3 (Blowing-a-kiss emoji 😘 with floating hearts) -->
+      <div class="reveal-payload reveal-payload--kiss" id="reveal-kiss">
+        <div class="kiss-hearts" aria-hidden="true">
+          <span>❤️</span><span>💕</span><span>💖</span><span>❤️</span><span>💕</span>
+        </div>
+        <div class="kiss-emoji" role="img" aria-label="Buziak">😘</div>
+      </div>
+
+      <button type="button" class="reveal-close-btn" id="reveal-close-btn" aria-label="Zamknij podgląd prezentu">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
